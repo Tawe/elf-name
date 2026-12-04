@@ -121,7 +121,7 @@ function App() {
       const bytes = Uint8Array.from(atob(badgeImage.split(',')[1]), (character) => character.charCodeAt(0));
       const file = new File([bytes], 'north-pole-employee-badge.png', { type: 'image/png' });
       if (navigator.share && navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file] });
+        await navigator.share({ title: `${elfName} · North Pole Elf Badge`, files: [file] });
       } else if (navigator.clipboard?.write && typeof ClipboardItem !== 'undefined') {
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': file })]);
         setBadgeStatus('Card copied. Paste it into your chat to share it.');

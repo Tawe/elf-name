@@ -1,7 +1,7 @@
 {
-  "short_name": "Elf Name",
-  "name": "Elf Name Generator",
-  "description": "Generate your unique holiday elf name based on your first name and birth month",
+  "short_name": "Elf Badge",
+  "name": "North Pole Elf Badge",
+  "description": "Get your elf name, workshop job, and portrait on a North Pole employee badge.",
   "icons": [
     {
       "src": "favicon.ico",
