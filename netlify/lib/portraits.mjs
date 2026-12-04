@@ -40,6 +40,7 @@ export async function generatePortrait({ firstName, surname }, variant) {
     'Create a square illustrated staff portrait for a North Pole Workshop employee card.',
     `Elf first name: "${firstName}". Elf surname: "${surname}".`,
     'Use the first name as a clue to the elf’s expression or personality and the surname as a clue to one signature prop or outfit detail. Make both clues recognizable at badge size. If a name has no obvious meaning, use its sound or mood as inspiration.',
+    'Give the elf an exaggerated, readable expression and one playfully oversized prop inspired by their name. Make it feel like a funny staff photo from the North Pole Workshop, with a single clear visual joke.',
     'Vary skin tone, facial features, hairstyle, and gender presentation across the cast. Avoid using personality traits, props, or workshop jobs as gender cues.',
     variants[variant],
     'Frame one elf from the chest up, centered, with the full head and pointed ears visible. Keep the face unobstructed. Place the signature prop beside the face or at shoulder height.',
