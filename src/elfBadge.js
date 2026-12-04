@@ -35,47 +35,84 @@ export function createElfBadge(name, portrait = null, { reservePortrait = false 
   canvas.height = 620;
   const context = canvas.getContext('2d');
 
-  context.fillStyle = '#174c38';
+  const pine = '#174c38';
+  const cranberry = '#a02327';
+  const snow = '#fff';
+
+  context.fillStyle = pine;
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.strokeStyle = '#e7bb70';
+  context.strokeStyle = '#d8b376';
   context.lineWidth = 3;
-  context.strokeRect(30, 30, 940, 560);
+  context.strokeRect(20, 20, 960, 580);
 
-  context.fillStyle = '#fff3dc';
-  context.fillRect(62, 62, 876, 496);
+  context.fillStyle = snow;
+  context.fillRect(32, 32, 936, 556);
 
-  context.fillStyle = '#a02327';
-  context.fillRect(62, 62, 876, 124);
+  context.fillStyle = cranberry;
+  context.fillRect(32, 32, 936, 120);
   context.textAlign = 'center';
-  context.fillStyle = '#fff3dc';
-  context.font = 'bold 36px sans-serif';
-  context.fillText('NORTH POLE WORKSHOP', 500, 138);
+  context.fillStyle = snow;
+  context.font = 'bold 44px Georgia, serif';
+  context.fillText('North Pole Workshop', 500, 106);
+
+  context.save();
+  context.beginPath();
+  context.rect(32, 152, 936, 12);
+  context.clip();
+  context.strokeStyle = cranberry;
+  context.lineWidth = 7;
+  context.beginPath();
+  for (let x = 29; x < 980; x += 18) {
+    context.moveTo(x, 166);
+    context.lineTo(x + 12, 150);
+  }
+  context.stroke();
+  context.restore();
 
   const hasPortraitSlot = portrait || reservePortrait;
-  const textCenter = hasPortraitSlot ? 660 : 500;
-  const textWidth = hasPortraitSlot ? 470 : 780;
+  const textX = hasPortraitSlot ? 432 : 500;
+  const textWidth = hasPortraitSlot ? 476 : 820;
   if (hasPortraitSlot) {
-    context.fillStyle = '#174c38';
-    context.fillRect(96, 247, 298, 298);
+    context.fillStyle = pine;
+    context.fillRect(66, 186, 336, 336);
     if (portrait) {
-      context.drawImage(portrait, 102, 253, 286, 286);
+      context.drawImage(portrait, 72, 192, 324, 324);
     }
   }
 
-  context.fillStyle = '#174c38';
-  context.font = 'bold 24px sans-serif';
-  context.fillText('EMPLOYEE BADGE', textCenter, 257);
-  context.font = 'bold 66px Georgia, serif';
-  context.fillText(name, textCenter, 366, textWidth);
+  context.textAlign = hasPortraitSlot ? 'left' : 'center';
+  context.fillStyle = cranberry;
+  context.font = 'bold 25px sans-serif';
+  context.fillText('EMPLOYEE BADGE', textX, 239);
 
-  context.font = '30px sans-serif';
-  context.fillText(getWorkshopJob(name), textCenter, 431, textWidth);
+  context.fillStyle = pine;
+  context.font = 'bold 74px Georgia, serif';
+  const nameLines = [name];
+  if (context.measureText(name).width > textWidth) {
+    let shortestWidth = context.measureText(name).width;
+    for (let index = name.indexOf(' '); index !== -1; index = name.indexOf(' ', index + 1)) {
+      const first = name.slice(0, index);
+      const second = name.slice(index + 1);
+      const width = Math.max(context.measureText(first).width, context.measureText(second).width);
+      if (width < shortestWidth) {
+        shortestWidth = width;
+        nameLines.splice(0, nameLines.length, first, second);
+      }
+    }
+  }
+  const nameBaseline = nameLines.length === 1 ? 344 : 321;
+  nameLines.forEach((line, index) => {
+    context.fillText(line, textX, nameBaseline + index * 76, textWidth);
+  });
+  context.font = '32px sans-serif';
+  context.fillText(getWorkshopJob(name), textX, nameLines.length === 1 ? 400 : 450, textWidth);
 
-  context.fillStyle = '#a02327';
-  context.fillRect(textCenter - 55, 469, 110, 4);
-  context.fillStyle = '#174c38';
+  context.fillStyle = pine;
+  context.fillRect(32, 538, 936, 50);
+  context.fillStyle = snow;
+  context.textAlign = 'right';
   context.font = 'bold 23px sans-serif';
-  context.fillText(`EMPLOYEE NO. ${getElfEmployeeNumber(name)}`, textCenter, 520);
+  context.fillText(`EMPLOYEE NO. ${getElfEmployeeNumber(name)}`, 939, 571);
 
   return canvas.toDataURL('image/png');
 }
