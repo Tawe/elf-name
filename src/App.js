@@ -146,7 +146,7 @@ function App() {
      <main ref={shellRef} className="App" role="main">
         <div ref={contentRef} className="wrapper" style={showCard ? { minHeight: cardMinHeight } : undefined}>
           <header>
-            <h1>{showCard ? '🎄 North Pole Employee Card 🎄' : '🎄 Hit Submit to see your Elf Name 🎄'}</h1>
+            <h1>{showCard ? '🎄 North Pole Employee Card 🎄' : '🎄 Hit Submit to see your Elf Badge 🎄'}</h1>
           </header>
           <div className="panel-frame">
             <section
