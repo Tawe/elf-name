@@ -9,6 +9,15 @@ body{
   background-size: 70px 120px;
 }
 
+#root {
+  display: grid;
+  align-items: safe center;
+  justify-items: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(12px, 4vw, 32px);
+}
+
 h1{
   font-family: 'Mountains of Christmas', cursive;
   font-size: 1.4em;
@@ -39,7 +48,9 @@ h1::after {
 }
 
 .App{
-  width: 398px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 488px;
   font-size: 18px;
   text-align: center;
   padding: 45px;
@@ -50,10 +61,8 @@ h1::after {
   background-blend-mode: soft-light;
   color: white;
   border-radius: 20px;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  position: relative;
+  isolation: isolate;
   box-shadow: 
     0 10px 30px rgba(0, 0, 0, 0.2),
     0 0 0 1px rgba(255, 255, 255, 0.1) inset,
@@ -96,7 +105,9 @@ h1::after {
 select {
   position: relative;
   display: flex;
+  box-sizing: border-box;
   width: 20em;
+  max-width: 100%;
   height: 3em;
   line-height: 3;
   overflow: hidden;
@@ -137,17 +148,35 @@ select::after {
 }
 /* Transition */
 
-
-.nameDiv{    
-  min-height: 40px;
-  color: #34A65F;
-  font-weight: 700;
-  font-size: 1.3em;
-  letter-spacing: 0.5px;
-  line-height: 1.5;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+.panel-frame {
+  position: relative;
 }
 
+.panel-frame:has(> .elf-form[aria-hidden="false"]) {
+  margin-top: 40px;
+}
+
+.elf-form button[type="submit"] {
+  min-height: 40px;
+  height: 40px;
+}
+
+@media (max-width: 520px) {
+  .App {
+    padding: clamp(16px, 6vw, 36px);
+  }
+
+  .elf-form button[type="submit"] {
+    min-height: 44px;
+  }
+}
+
+.panel-frame > [aria-hidden="true"] {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  pointer-events: none;
+}
 
 .button-group {
   display: flex;
@@ -158,8 +187,9 @@ select::after {
 }
 
 button {
+    box-sizing: border-box;
     width: 222px;
-    height: 30px;
+    max-width: 100%;
     background: linear-gradient(135deg, #33a65f 0%, #2a8a4f 100%);
     border-radius: 8px;
     border: 2px solid rgba(255, 255, 255, 0.3);
@@ -172,15 +202,10 @@ button {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     letter-spacing: 0.5px;
     margin-top: 10px;
-    height: 40px;
+    min-height: 44px;
 }
 
-button::before {
-  margin-right: 6px;
-  font-size: 0.9em;
-}
-
-button:hover{
+button:hover {
   background: linear-gradient(135deg, #0F8A5F 0%, #0d7a4f 100%);
   transform: scale(1.05);
   box-shadow: 
@@ -195,59 +220,133 @@ button:active {
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.button-secondary {
-  background: #CC231E;
-  border: 2px solid white;
+.form-status {
+  margin: 8px 0 0;
 }
 
-.button-secondary:hover {
-  background: #A01A16;
+.form-status:empty {
+  margin: 0;
 }
 
-.share-buttons {
+.badge-status {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 0.9em;
+}
+
+button:focus-visible,
+a.badge-text-action:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid #fff3dc;
+  outline-offset: 3px;
+}
+
+.badge-art {
+  position: relative;
+  aspect-ratio: 1000 / 620;
+  margin-bottom: 14px;
+}
+
+.badge-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.badge-portrait-status {
+  /* Align with the portrait slot in the 1000 × 620 badge. */
+  position: absolute;
+  top: 40.8%;
+  left: 10.2%;
+  width: 28.6%;
+  height: 46.1%;
   display: flex;
   flex-direction: column;
-  gap: 10px;
   align-items: center;
-  margin-top: 15px;
+  justify-content: center;
+  gap: 4px;
+  color: #fff3dc;
+  font-size: clamp(0.65rem, 2.5vw, 0.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  pointer-events: none;
 }
 
-.share-button {
-  width: 222px;
-  height: 30px;
-  border-radius: 6px;
-  border: none;
-  color: white;
+.badge-portrait-status span:last-child {
+  max-width: min-content;
+}
+
+.badge-portrait-spinner {
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid rgb(255 243 220 / 35%);
+  border-top-color: #fff3dc;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .badge-portrait-spinner {
+    animation: portrait-spin 900ms linear infinite;
+  }
+}
+
+@keyframes portrait-spin {
+  to { transform: rotate(360deg); }
+}
+
+.badge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 12px;
+  margin: 12px 0 4px;
+}
+
+.badge-secondary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 12px;
+}
+
+.badge-share {
+  width: auto;
+  padding: 0 14px;
+  margin: 0;
   font-size: 0.9em;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s ease;
 }
 
-.share-twitter {
-  background: #1DA1F2;
+.badge-share,
+.badge-share:hover,
+.badge-share:active {
+  box-shadow: none;
+  transform: none;
 }
 
-.share-twitter:hover {
-  background: #0d8bd9;
+.badge-panel .badge-text-action {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85em;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transform: none;
 }
 
-.share-twitter:active {
-  background: #0a6fa8;
-  transform: scale(0.98);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-.share-linkedin {
-  background: #0077B5;
-}
-
-.share-linkedin:hover {
-  background: #006399;
-}
-
-.share-linkedin:active {
-  background: #004d73;
-  transform: scale(0.98);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+.badge-panel .badge-text-action:hover {
+  color: #fff3dc;
 }

@@ -15,7 +15,7 @@ Used by the team to generate Elf names at Christmas, this app demonstrates the k
 - 🎅 **Generate your unique elf name** based on your first name's initial and birth month
 - 🎨 **Festive holiday design** with animated snowflakes, soft glow effects, and a warm, hand-crafted aesthetic
 - 📱 **Fully responsive** design that works beautifully on all devices
-- 🐦 **Social sharing** - Share your elf name on Twitter and LinkedIn
+- 🎁 **Share with your team** - Create a North Pole employee card with an assigned workshop job, then share the card, download it, or copy the elf name
 - ♿ **Accessible** - Built with semantic HTML and ARIA labels
 - 🔒 **Secure** - HTTPS enforced with automatic redirects
 
@@ -93,7 +93,6 @@ elf-name/
 If you ever decide to update this or add it to your Workbench as a "legacy toy":
 
 - Consider migrating to Vite for faster builds and development
-- Add copy-to-clipboard functionality for elf names
 - Add more name variations or seasonal themes
 - Add animations for name generation reveal
 - Consider adding a "favorites" feature to save generated names
@@ -101,3 +100,17 @@ If you ever decide to update this or add it to your Workbench as a "legacy toy":
 ---
 
 Built with ❄️ for the holidays
+
+## Employee card portraits
+
+Set `OPENAI_API_KEY` in Netlify’s Functions environment and redeploy to enable
+portrait generation. The key stays on the server. The default model is
+`gpt-image-2.5-flare`, which you can override with `OPENAI_IMAGE_MODEL`.
+Use Netlify Dev to run the functions locally. With `npm start` alone, the card
+is still available without AI artwork.
+
+Submitting the form starts a portrait request. Netlify Blobs stores up to
+three portraits per exact elf name. The first three successful requests fill
+the cache, and later requests randomly select a saved portrait. The selected
+portrait stays with the card while it is open or reopened for the same result.
+The generation prompt lives in `netlify/lib/portraits.mjs`.
