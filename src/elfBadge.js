@@ -14,6 +14,16 @@ const workshopJobs = [
   'Hot Cocoa Temperature Monitor',
   'Director of Lost Mittens',
   'Senior Snowball Tester',
+  'Present Sorting Referee',
+  'Department Lead for Squeaky Toys',
+  'Reindeer Sweater Fitter',
+  'Marshmallow Inventory Clerk',
+  'Snowman Nose Placement Specialist',
+  'Gift Tag Calligrapher',
+  'Emergency Sleigh De-Icer',
+  'Head of Wrapping Paper Repairs',
+  'North Pole Glitter Cleanup Crew Chief',
+  'Sleigh Parking Attendant',
 ];
 
 export function getElfEmployeeNumber(name) {
